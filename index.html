@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>blank</title>
+    <link rel="icon" href="blank.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        ::selection { background: #555; color: #fff; }
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Dark mode (default) */
+        body.dark-mode { background: #000; color: #fff; }
+        body.light-mode { background: #f5f5f0; color: #111; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        .dark-mode ::-webkit-scrollbar-track { background: #000; }
+        .dark-mode ::-webkit-scrollbar-thumb { background: #333; }
+        .light-mode ::-webkit-scrollbar-track { background: #f5f5f0; }
+        .light-mode ::-webkit-scrollbar-thumb { background: #ccc; }
+
+        /* Fade-in animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-up { opacity: 0; animation: fadeUp 1.2s ease-out forwards; }
+        .fade-up-d1 { animation-delay: 0.2s; }
+        .fade-up-d2 { animation-delay: 0.4s; }
+        .fade-up-d3 { animation-delay: 0.6s; }
+        .fade-up-d4 { animation-delay: 0.8s; }
+
+        /* Section reveal */
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Quote float */
+        @keyframes floatQuote {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .quote-float { animation: floatQuote 4s ease-in-out infinite; }
+
+        /* Toggle switch */
+        .toggle-track {
+            width: 52px; height: 28px;
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .dark-mode .toggle-track { background: #333; }
+        .light-mode .toggle-track { background: #d4d4d4; }
+        .toggle-thumb {
+            width: 22px; height: 22px;
+            border-radius: 9999px;
+            position: absolute;
+            top: 3px; left: 3px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .dark-mode .toggle-thumb { transform: translateX(24px); background: #facc15; }
+        .light-mode .toggle-thumb { transform: translateX(0); background: #f97316; }
+
+        /* Social icon hover */
+        .social-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-icon:hover { transform: translateY(-3px); }
+
+        /* Card styles */
+        .card {
+            border: 1px solid;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .dark-mode .card { border-color: #262626; background: #0a0a0a; }
+        .dark-mode .card:hover { border-color: #555; box-shadow: 0 8px 32px rgba(255,255,255,0.03); }
+        .light-mode .card { border-color: #d6d3d1; background: #fff; }
+        .light-mode .card:hover { border-color: #a8a29e; box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+
+        /* Nav */
+        .dark-mode .nav-glass { background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); border-bottom: 1px solid #1a1a1a; }
+        .light-mode .nav-glass { background: rgba(245,245,240,0.7); backdrop-filter: blur(12px); border-bottom: 1px solid #e7e5e4; }
+
+        /* Separator */
+        .dark-mode .sep { background: #262626; }
+        .light-mode .sep { background: #d6d3d1; }
+
+        /* Dot pattern */
+        .dark-mode .dot-pattern { background-image: radial-gradient(#333 1px, transparent 1px); }
+        .light-mode .dot-pattern { background-image: radial-gradient(#c4c0bc 1px, transparent 1px); }
+        .dot-pattern { background-size: 20px 20px; opacity: 0.1; }
+
+        /* Project tags */
+        .dark-mode .tag { background: #1a1a1a; color: #a3a3a3; border: 1px solid #262626; }
+        .light-mode .tag { background: #f5f5f0; color: #57534e; border: 1px solid #d6d3d1; }
+
+        /* Footer */
+        .dark-mode .footer-bg { background: #0a0a0a; border-top: 1px solid #1a1a1a; }
+        .light-mode .footer-bg { background: #fff; border-top: 1px solid #e7e5e4; }
+
+        /* Link styles for bottom-left preview */
+        a[title] { cursor: pointer; }
+    </style>
+</head>
+
+<body class="dark-mode">
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo + Name -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <img src="blank.png" alt="Logo" class="w-10 h-10 object-contain rounded">
+                <span class="font-serif text-2xl font-medium tracking-tight">blank</span>
+            </a>
+
+            <!-- Nav Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-xs uppercase tracking-widest opacity-60 hover:opacity-100 transition-opacity duration-150">About</a>
+                <a href="#education" class="text-xs uppercase tracking-widest opacity-60 hover:opacity-100 transition-opacity duration-150">Education</a>
+                <a href="#projects" class="text-xs uppercase tracking-widest opacity-60 hover:opacity-100 transition-opacity duration-150">Projects</a>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="flex items-center gap-4">
+                <iconify-icon icon="lucide:moon" width="16" class="opacity-40 dark-mode-icon"></iconify-icon>
+                <iconify-icon icon="lucide:sun" width="16" class="opacity-40 light-mode-icon hidden"></iconify-icon>
+                <div class="toggle-track" id="themeToggle" role="button" aria-label="Toggle theme">
+                    <div class="toggle-thumb"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Home Section -->
+    <section id="home" class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden px-6">
+        <!-- Dot pattern background -->
+        <div class="dot-pattern absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative z-10 text-center max-w-4xl mx-auto">
+            <!-- Logo -->
+            <div class="fade-up mb-8">
+                <img src="blank.png" alt="Logo" class="w-24 h-24 md:w-32 md:h-32 object-contain rounded mx-auto">
+            </div>
+
+            <!-- Name -->
+            <h1 class="fade-up fade-up-d1 font-serif text-5xl md:text-7xl lg:text-8xl tracking-tighter leading-none mb-6">
+                blank
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="fade-up fade-up-d2 text-sm md:text-base tracking-widest uppercase opacity-50 mb-12">
+                Developer &middot; Creator &middot; Thinker
+            </p>
+
+            <!-- Social Links -->
+            <div class="fade-up fade-up-d3 flex items-center justify-center gap-6 mb-16">
+                <a href="https://linkedin.com/in/username" title="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer"
+                   class="social-icon opacity-50 hover:opacity-100">
+                    <iconify-icon icon="mdi:linkedin" width="28"></iconify-icon>
+                </a>
+                <a href="https://github.com/username" title="https://github.com/username" target="_blank" rel="noopener noreferrer"
+                   class="social-icon opacity-50 hover:opacity-100">
+                    <iconify-icon icon="mdi:github" width="28"></iconify-icon>
+                </a>
+                <a href="https://twitter.com/username" title="https://twitter.com/username" target="_blank" rel="noopener noreferrer"
+                   class="social-icon opacity-50 hover:opacity-100">
+                    <iconify-icon icon="mdi:twitter" width="28"></iconify-icon>
+                </a>
+            </div>
+
+            <!-- Quote -->
+            <div class="fade-up fade-up-d4 quote-float">
+                <blockquote class="font-serif text-xl md:text-2xl italic tracking-wide opacity-70 max-w-2xl mx-auto leading-relaxed">
+                    "The hardest choices require the strongest wills"
+                </blockquote>
+                <p class="text-xs uppercase tracking-widest opacity-30 mt-4">— Thanos</p>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30 fade-up fade-up-d4">
+            <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+            <iconify-icon icon="lucide:arrow-down" width="16" class="animate-bounce"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="sep h-px max-w-5xl mx-auto"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 px-6">
+        <div class="max-w-5xl mx-auto reveal">
+            <p class="text-xs uppercase tracking-[0.3em] opacity-40 mb-6">01 / About</p>
+            <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-12">About Me</h2>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div>
+                    <p class="text-sm md:text-base leading-relaxed opacity-70 mb-6">
+                        I'm a passionate developer with a keen eye for design and a love for building things that live on the internet. I enjoy turning complex problems into simple, beautiful, and intuitive solutions.
+                    </p>
+                    <p class="text-sm md:text-base leading-relaxed opacity-70">
+                        When I'm not coding, you'll find me exploring new technologies, reading, or contemplating the infinite possibilities of the digital frontier. I believe in persistent self-improvement and the power of decisive action.
+                    </p>
+                </div>
+                <div class="flex justify-center md:justify-end">
+                    <div class="w-64 h-80 relative overflow-hidden rounded-sm">
+                        <img src="https://picsum.photos/seed/aboutportrait/500/640.jpg" alt="Portrait" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        <div class="absolute inset-0 border border-white/10 pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="sep h-px max-w-5xl mx-auto"></div>
+
+    <!-- Education Section -->
+    <section id="education" class="py-24 md:py-32 px-6">
+        <div class="max-w-5xl mx-auto reveal">
+            <p class="text-xs uppercase tracking-[0.3em] opacity-40 mb-6">02 / Education</p>
+            <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-12">Education</h2>
+
+            <div class="card rounded-sm p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center gap-8">
+                <!-- University Logo -->
+                <div class="flex-shrink-0">
+                    <img src="https://picsum.photos/seed/xyzuniversity/120/120.jpg" alt="XYZ University" class="w-20 h-20 md:w-24 md:h-24 object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+
+                <!-- Details -->
+                <div class="flex-1">
+                    <h3 class="font-serif text-2xl md:text-3xl tracking-tight mb-2">XYZ University</h3>
+                    <p class="text-sm opacity-60 mb-1">Bachelor of Technology — Computer Science & Engineering</p>
+                    <div class="flex items-center gap-3 mt-4">
+                        <span class="tag text-xs px-4 py-1.5 rounded-full">2023</span>
+                        <span class="opacity-30">—</span>
+                        <span class="tag text-xs px-4 py-1.5 rounded-full">2027</span>
+                    </div>
+                </div>
+
+                <!-- Year badge -->
+                <div class="flex-shrink-0 hidden md:flex flex-col items-center">
+                    <span class="font-serif text-5xl tracking-tighter opacity-10">4</span>
+                    <span class="text-[10px] uppercase tracking-widest opacity-30">Years</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="sep h-px max-w-5xl mx-auto"></div>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 md:py-32 px-6">
+        <div class="max-w-5xl mx-auto reveal">
+            <p class="text-xs uppercase tracking-[0.3em] opacity-40 mb-6">03 / Projects</p>
+            <h2 class="font-serif text-4xl md:text-5xl tracking-tight mb-16">Projects</h2>
+
+            <!-- Project One -->
+            <div class="card rounded-sm overflow-hidden mb-8 project-card group">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <div class="aspect-[4/3] md:aspect-auto overflow-hidden relative">
+                        <img src="https://picsum.photos/seed/projectalpha/800/600.jpg" alt="Project Alpha"
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute top-4 left-4 text-[10px] uppercase tracking-widest opacity-40">01</div>
+                    </div>
+                    <div class="p-8 md:p-12 flex flex-col justify-center">
+                        <h3 class="font-serif text-2xl md:text-3xl tracking-tight mb-4">Project Alpha</h3>
+                        <p class="text-sm leading-relaxed opacity-60 mb-6">
+                            A full-stack web application designed to streamline workflow management. Built with modern technologies, it features real-time collaboration, intuitive interfaces, and robust backend architecture.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="tag text-xs px-3 py-1 rounded-full">React</span>
+                            <span class="tag text-xs px-3 py-1 rounded-full">Node.js</span>
+                            <span class="tag text-xs px-3 py-1 rounded-full">MongoDB</span>
+                            <span class="tag text-xs px-3 py-1 rounded-full">Socket.io</span>
+                        </div>
+                        <a href="https://github.com/username/project-alpha" title="https://github.com/username/project-alpha" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-xs uppercase tracking-widest opacity-50 hover:opacity-100 transition-opacity duration-150">
+                            <span>View Project</span>
+                            <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Two -->
+            <div class="card rounded-sm overflow-hidden project-card group">
+                <div class="grid md:grid-cols-2 gap-0">
+                    <div class="aspect-[4/3] md:aspect-auto overflow-hidden relative md:order-2">
+                        <img src="https://picsum.photos/seed/projectbeta/800/600.jpg" alt="Project Beta"
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute top-4 left-4 text-[10px] uppercase tracking-widest opacity-40">02</div>
+                    </div>
+                    <div class="p-8 md:p-12 flex flex-col justify-center md:order-1">
+                        <h3 class="font-serif text-2xl md:text-3xl tracking-tight mb-4">Project Beta</h3>
+                        <p class="text-sm leading-relaxed opacity-60 mb-6">
+                            An AI-powered analytics dashboard that transforms raw data into actionable insights. Features dynamic visualizations, predictive modeling, and automated reporting capabilities.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="tag text-xs px-3 py-1 rounded-full">Python</span>
+                            <span class="tag text-xs px-3 py-1 rounded-full">TensorFlow</span>
+                            <span class="tag text-xs px-3 py-1 rounded-full">D3.js</span>
+                            <span class="tag text-xs px-3 py-1 rounded-full">Flask</span>
+                        </div>
+                        <a href="https://github.com/username/project-beta" title="https://github.com/username/project-beta" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 text-xs uppercase tracking-widest opacity-50 hover:opacity-100 transition-opacity duration-150">
+                            <span>View Project</span>
+                            <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="sep h-px max-w-5xl mx-auto"></div>
+
+    <!-- Footer -->
+    <footer class="footer-bg py-16 md:py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="blank.png" alt="Logo" class="w-8 h-8 object-contain rounded">
+                        <span class="font-serif text-xl font-medium">blank</span>
+                    </div>
+                    <p class="text-sm opacity-40 leading-relaxed">The hardest choices require the strongest wills.</p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] opacity-40 mb-4">Connect</p>
+                    <div class="flex flex-col gap-3">
+                        <a href="mailto:hello@example.com" title="mailto:hello@example.com"
+                           class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150 inline-flex items-center gap-2">
+                            <iconify-icon icon="lucide:mail" width="14"></iconify-icon>
+                            hello@example.com
+                        </a>
+                        <a href="https://linkedin.com/in/username" title="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer"
+                           class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150 inline-flex items-center gap-2">
+                            <iconify-icon icon="mdi:linkedin" width="14"></iconify-icon>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/username" title="https://github.com/username" target="_blank" rel="noopener noreferrer"
+                           class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150 inline-flex items-center gap-2">
+                            <iconify-icon icon="mdi:github" width="14"></iconify-icon>
+                            GitHub
+                        </a>
+                        <a href="https://twitter.com/username" title="https://twitter.com/username" target="_blank" rel="noopener noreferrer"
+                           class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150 inline-flex items-center gap-2">
+                            <iconify-icon icon="mdi:twitter" width="14"></iconify-icon>
+                            Twitter
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick navigation -->
+                <div>
+                    <p class="text-xs uppercase tracking-[0.2em] opacity-40 mb-4">Navigate</p>
+                    <div class="flex flex-col gap-3">
+                        <a href="#home" class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150">Home</a>
+                        <a href="#about" class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150">About</a>
+                        <a href="#education" class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150">Education</a>
+                        <a href="#projects" class="text-sm opacity-60 hover:opacity-100 transition-opacity duration-150">Projects</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="sep h-px mb-8"></div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs opacity-40">
+                <p>&copy; <span id="currentYear"></span> blank. All rights reserved.</p>
+                <p>Developed and maintained by <span class="opacity-100 font-medium">Jkv</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === Auto Year ===
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // === Theme Toggle ===
+        const toggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.remove('dark-mode');
+            body.classList.add('light-mode');
+        }
+
+        toggle.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // === Scroll Reveal ===
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // === Smooth scroll for nav links ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // === Mobile nav toggle (hamburger for small screens) ===
+        // Not required since nav links are hidden on mobile — they can scroll
+    </script>
+</body>
+</html>
